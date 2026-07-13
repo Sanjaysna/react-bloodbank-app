@@ -1,9 +1,14 @@
 import React from 'react'
+import Navbar from './Navbar'
 
-export const adddonor = () => {
+
+const AddDonor = () => {
   return (
     <div>
-        <h1>ADD</h1>
-    </div>
+        
+        <Navbar/>
+        AddDonor</div>
   )
 }
+
+export default AddDonor
