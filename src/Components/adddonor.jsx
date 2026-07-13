@@ -1,13 +1,213 @@
-import React from 'react'
-import Navbar from './Navbar'
-
+import React, { useState } from 'react'
+import NavigationBar from './Navbar'
+import axios from 'axios'
 
 const AddDonor = () => {
+
+  const [input, changeInput] = useState({
+    donor_name: "",
+    age: "",
+    gender: "",
+    blood_group: "",
+    phone: "",
+    email: "",
+    city: "",
+    weight_kg: "",
+    last_donation_date: ""
+  })
+
+  const [message, setMessage] = useState("")
+  const [messageColor, setMessageColor] = useState("green")
+
+  const inputHandler = (event) => {
+    changeInput({
+      ...input,
+      [event.target.name]: event.target.value
+    })
+  }
+
+  const readValue = () => {
+
+    axios.post("http://localhost:5001/api/add-donor", input)
+      .then((response) => {
+        setMessage("Donor added successfully")
+        setMessageColor("green")
+
+        changeInput({
+          donor_name: "",
+          age: "",
+          gender: "",
+          blood_group: "",
+          phone: "",
+          email: "",
+          city: "",
+          weight_kg: "",
+          last_donation_date: ""
+        })
+      })
+      .catch((error) => {
+        if (error.response) {
+          setMessage(error.response.data.message)
+        } else {
+          setMessage("Something went wrong")
+        }
+        setMessageColor("red")
+      })
+  }
+
   return (
     <div>
-        
-        <Navbar/>
-        AddDonor</div>
+
+      <NavigationBar />
+
+      <div className="container">
+        <h2 className="heading">Add Donor</h2>
+
+        <div className="row">
+          <div className="col col-12">
+
+            <div className="row g-3">
+
+              <div className="col col-12 col-sm-6">
+                <label className="form-label"><b>Donor Name</b></label>
+                <input
+                  type="text"
+                  className="form-control"
+                  name="donor_name"
+                  value={input.donor_name}
+                  onChange={inputHandler}
+                  placeholder="Enter Donor Name"
+                />
+              </div>
+
+              <div className="col col-12 col-sm-6">
+                <label className="form-label"><b>Age</b></label>
+                <input
+                  type="number"
+                  className="form-control"
+                  name="age"
+                  value={input.age}
+                  onChange={inputHandler}
+                  placeholder="Enter Age"
+                />
+              </div>
+
+              <div className="col col-12 col-sm-6">
+                <label className="form-label"><b>Gender</b></label>
+                <select
+                  className="form-select"
+                  name="gender"
+                  value={input.gender}
+                  onChange={inputHandler}
+                >
+                  <option value="">--Select Gender--</option>
+                  <option value="Male">Male</option>
+                  <option value="Female">Female</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+
+              <div className="col col-12 col-sm-6">
+                <label className="form-label"><b>Blood Group</b></label>
+                <select
+                  className="form-select"
+                  name="blood_group"
+                  value={input.blood_group}
+                  onChange={inputHandler}
+                >
+                  <option value="">--Select Blood Group--</option>
+                  <option value="A+">A+</option>
+                  <option value="A-">A-</option>
+                  <option value="B+">B+</option>
+                  <option value="B-">B-</option>
+                  <option value="AB+">AB+</option>
+                  <option value="AB-">AB-</option>
+                  <option value="O+">O+</option>
+                  <option value="O-">O-</option>
+                </select>
+              </div>
+
+              <div className="col col-12 col-sm-6">
+                <label className="form-label"><b>Phone</b></label>
+                <input
+                  type="text"
+                  className="form-control"
+                  name="phone"
+                  value={input.phone}
+                  onChange={inputHandler}
+                  placeholder="Enter Phone Number"
+                />
+              </div>
+
+              <div className="col col-12 col-sm-6">
+                <label className="form-label"><b>Email</b></label>
+                <input
+                  type="email"
+                  className="form-control"
+                  name="email"
+                  value={input.email}
+                  onChange={inputHandler}
+                  placeholder="Enter Email"
+                />
+              </div>
+
+              <div className="col col-12 col-sm-6">
+                <label className="form-label"><b>City</b></label>
+                <input
+                  type="text"
+                  className="form-control"
+                  name="city"
+                  value={input.city}
+                  onChange={inputHandler}
+                  placeholder="Enter City"
+                />
+              </div>
+
+              <div className="col col-12 col-sm-6">
+                <label className="form-label"><b>Weight (kg)</b></label>
+                <input
+                  type="number"
+                  className="form-control"
+                  name="weight_kg"
+                  value={input.weight_kg}
+                  onChange={inputHandler}
+                  placeholder="Enter Weight"
+                />
+              </div>
+
+              <div className="col col-12">
+                <label className="form-label"><b>Last Donation Date</b></label>
+                <input
+                  type="date"
+                  className="form-control"
+                  name="last_donation_date"
+                  value={input.last_donation_date}
+                  onChange={inputHandler}
+                />
+              </div>
+
+              <div className="col col-12">
+                <button
+                  className="btn btn-primary"
+                  onClick={readValue}
+                >
+                  Submit
+                </button>
+              </div>
+
+              <div className="col col-12">
+                <h5 style={{ color: messageColor }}>
+                  {message}
+                </h5>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
   )
 }
 
