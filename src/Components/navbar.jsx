@@ -1,7 +1,7 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 
-const navbar = () => {
+const Navbar = () => {
     return (
         <div>
 
@@ -30,11 +30,11 @@ const navbar = () => {
                                 Home
                             </Link>
 
-                            <Link className="nav-link" to="/add-donor">
+                            <Link className="nav-link" to="/add">
                                 Add Donor
                             </Link>
 
-                            <Link className="nav-link" to="/donors">
+                            <Link className="nav-link" to="/view">
                                 View Donors
                             </Link>
                         </div>
@@ -47,4 +47,4 @@ const navbar = () => {
     )
 }
 
-export default navbar
+export default Navbar
