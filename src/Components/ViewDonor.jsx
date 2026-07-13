@@ -5,15 +5,18 @@ import Navbar from './Navbar'
 const ViewDonor = () => {
 
     const [data, changeData] = useState([])
+    const [loading, setLoading] = useState(true)
 
     const fetchData = () => {
 
         axios.get("https://host-demo-app.onrender.com/api/donors")
             .then((response) => {
                 changeData(response.data)
+                setLoading(false)
             })
             .catch((error) => {
                 console.log(error)
+                setLoading(false)
             })
 
     }
@@ -27,54 +30,66 @@ const ViewDonor = () => {
 
             <Navbar />
 
+            <div className="container mt-4">
 
-            <div className="container">
-
-                <h1 className="text-center mt-4">
+                <h2 className="text-center mb-4">
                     View All Donors
-                </h1>
+                </h2>
 
-                <div className="row mt-4">
+                {
+                    loading ?
 
-                    {
-                        data.map((value, index) => {
+                        <h3 className="text-center">
+                            Loading...
+                        </h3>
 
-                            return (
+                        :
 
-                                <div
-                                    className="col-12 col-sm-6 col-md-4 col-lg-3 mb-4"
-                                    key={index}
-                                >
+                        <table className="table table-bordered table-striped">
 
-                                    <div className="card shadow h-100">
+                            <thead className="table-dark">
 
-                                        <div className="card-body">
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Age</th>
+                                    <th>Gender</th>
+                                    <th>Blood Group</th>
+                                    <th>Phone</th>
+                                    <th>City</th>
+                                    <th>Weight (kg)</th>
+                                </tr>
 
-                                            <h5 className="card-title">
-                                                {value.name}
-                                            </h5>
+                            </thead>
 
-                                            <p className="card-text">
-                                                <strong>Age:</strong> {value.age}<br />
-                                                <strong>Gender:</strong> {value.gender}<br />
-                                                <strong>Blood Group:</strong> {value.blood_group}<br />
-                                                <strong>Place:</strong> {value.place}<br />
-                                                <strong>Phone:</strong> {value.phone}<br />
-                                                <strong>Email:</strong> {value.email}
-                                            </p>
+                            <tbody>
 
-                                        </div>
+                                {
+                                    data.map((value, index) => {
 
-                                    </div>
+                                        return (
 
-                                </div>
+                                            <tr key={index}>
 
-                            )
+                                                <td>{value.donor_name}</td>
+                                                <td>{value.age}</td>
+                                                <td>{value.gender}</td>
+                                                <td>{value.blood_group}</td>
+                                                <td>{value.phone}</td>
+                                                <td>{value.city}</td>
+                                                <td>{value.weight_kg}</td>
 
-                        })
-                    }
+                                            </tr>
 
-                </div>
+                                        )
+
+                                    })
+                                }
+
+                            </tbody>
+
+                        </table>
+
+                }
 
             </div>
 
