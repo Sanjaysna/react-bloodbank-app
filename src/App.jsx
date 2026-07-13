@@ -2,7 +2,8 @@ import { useState } from 'react'
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import heroImg from './assets/hero.png'
-import { adddonor } from './Components/adddonor'
+import adddonor  from './Components/adddonor'
+import navbar from './Components/navbar'
 import './App.css'
 
 function App() {
@@ -10,7 +11,8 @@ function App() {
 
   return (
     <>
-      <adddonor.jsx />
+      <adddonor />
+      <navbar />
     </>
   )
 }
